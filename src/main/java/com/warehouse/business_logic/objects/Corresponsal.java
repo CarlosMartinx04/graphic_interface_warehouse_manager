@@ -1,0 +1,25 @@
+package com.warehouse.business_logic.objects;
+
+public class Corresponsal {
+    private String id; // Puede ser NIF, DNI o NIE
+    private String nombre;
+    private String direccion;
+    private String telefono;
+
+    public Corresponsal(String id, String nombre, String direccion, String telefono) {
+        this.id = id;
+        this.nombre = nombre;
+        this.direccion = direccion;
+        this.telefono = telefono;
+    }
+
+    public String getId() { return id; }
+    public String getNombre() { return nombre; }
+    public String getDireccion() { return direccion; }
+    public String getTelefono() { return telefono; }
+
+    @Override
+    public String toString() {
+        return nombre + " (" + id + ")";
+    }
+}
