@@ -113,7 +113,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.warehouse.graphic_interface_warehouse_manager2/com.warehouse.graphic_interface_warehouse_manager2.HelloApplication
+                                com.warehouse.graphic_interface_warehouse_manager2/com.warehouse.graphic_interface_warehouse_manager2.GraphicApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

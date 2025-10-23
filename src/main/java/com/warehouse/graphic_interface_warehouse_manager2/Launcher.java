@@ -4,6 +4,12 @@ import javafx.application.Application;
 
 public class Launcher {
     public static void main(String[] args) {
-        Application.launch(HelloApplication.class, args);
+        if (args.length > 0){
+            if (args[0].equalsIgnoreCase("-gui")){
+                Application.launch(GraphicApplication.class, args);
+            } else if (args[0].equalsIgnoreCase("-nogui")){
+
+            }
+        }
     }
 }
