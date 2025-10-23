@@ -1,5 +1,6 @@
 package com.warehouse.graphic_interface_warehouse_manager2;
 
+import com.warehouse.console.interface_warehouse_manager2.ConsoleApplication;
 import javafx.application.Application;
 
 public class Launcher {
@@ -8,7 +9,7 @@ public class Launcher {
             if (args[0].equalsIgnoreCase("-gui")){
                 Application.launch(GraphicApplication.class, args);
             } else if (args[0].equalsIgnoreCase("-nogui")){
-
+                ConsoleApplication.Start(args);
             }
         }
     }
