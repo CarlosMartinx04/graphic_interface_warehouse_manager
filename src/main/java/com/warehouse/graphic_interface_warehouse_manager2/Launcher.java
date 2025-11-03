@@ -5,6 +5,9 @@ import javafx.application.Application;
 
 public class Launcher {
     public static void main(String[] args) {
+
+        ConsoleApplication.Start(new String[]{});
+
         if (args.length > 0){
             if (args[0].equalsIgnoreCase("-gui")){
                 Application.launch(GraphicApplication.class, args);
@@ -12,5 +15,6 @@ public class Launcher {
                 ConsoleApplication.Start(args);
             }
         }
+
     }
 }
