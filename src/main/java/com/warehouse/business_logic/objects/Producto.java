@@ -20,9 +20,28 @@ public class Producto {
     public String getCodigo() { return codigo; }
     public String getNombre() { return nombre; }
     public double getPeso() { return peso; }
-
     public double volumen() {
         return (ancho * alto * largo) / 1_000_000.0; // volumen en m³
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setPeso(double peso) {
+        this.peso = peso;
+    }
+
+    public void setAncho(double ancho) {
+        this.ancho = ancho;
+    }
+
+    public void setAlto(double alto) {
+        this.alto = alto;
+    }
+
+    public void setLargo(double largo) {
+        this.largo = largo;
     }
 
     @Override
