@@ -8,6 +8,8 @@ module com.warehouse.graphic_interface_warehouse_manager2 {
     requires net.synedra.validatorfx;
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
+    requires java.desktop;
+    requires javafx.graphics;
 
     opens com.warehouse.graphic_interface_warehouse_manager2 to javafx.fxml;
     exports com.warehouse.graphic_interface_warehouse_manager2;
