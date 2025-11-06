@@ -32,6 +32,8 @@ public class AgregarCorresponsal extends Application {
         gridPane.add(labelDireccion, 0,3);
         Label labelTelefono = new Label("Telefono: ");
         gridPane.add(labelTelefono, 0,4);
+        Label labelVerificacion = new Label("");
+        gridPane.add(labelVerificacion, 1,5);
 
         TextField textFieldIDCorresponsal = new TextField();
         gridPane.add(textFieldIDCorresponsal, 1,1);
@@ -52,9 +54,11 @@ public class AgregarCorresponsal extends Application {
             Corresponsal c = new Corresponsal(id, name, direction, phone);
 
             GestorCorresponsal.agregarCorresponsal(c);
+            labelVerificacion.setText("Agregado Correctamente");
 
         });
         gridPane.add(btnGuardar, 3,4);
+        GridPane.setMargin(btnGuardar, new Insets(0, 10, 0, 10));//(arriba, derecha, abajo, izquierda)
 
 
         Button btnModificar = new Button("Modificar");
@@ -66,10 +70,12 @@ public class AgregarCorresponsal extends Application {
                 throw new RuntimeException(e);
             }
         });
-        gridPane.add(btnModificar,6,2);
+        gridPane.add(btnModificar,2,4);
+        GridPane.setMargin(btnModificar, new Insets(0, 10, 0, 20));//(arriba, derecha, abajo, izquierda)
+
 
         Scene scene = new Scene(gridPane, 400, 240);
-        stage.setTitle("Hola");
+        stage.setTitle("Agregar Corresponsales");
         stage.setScene(scene);
         stage.show();
 

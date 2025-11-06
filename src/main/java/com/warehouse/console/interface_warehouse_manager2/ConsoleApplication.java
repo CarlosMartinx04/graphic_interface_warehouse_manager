@@ -2,13 +2,14 @@ package com.warehouse.console.interface_warehouse_manager2;
 
 import com.warehouse.business_logic.objects.Corresponsal;
 import com.warehouse.business_logic.objects.Producto;
+import com.warehouse.graphic_interface_warehouse_manager2.GestorCorresponsal;
 
 import java.util.HashMap;
 import java.util.Scanner;
 
 public class ConsoleApplication {
 
-    static HashMap<String, Corresponsal> corresponsales = new HashMap<>();
+
     static HashMap<String, Producto> productos = new HashMap<>();
 
     public static Scanner sc = new Scanner(System.in);
@@ -82,7 +83,7 @@ public class ConsoleApplication {
         System.out.println("Escribe el DNI del nuevo corresponsal: ");
         String dni = sc.nextLine();
 
-        if(corresponsales.containsKey(dni)){
+        if(GestorCorresponsal.corresponsales.containsKey(dni)){
             System.out.println("El corresponsal con DNI "+dni+"ya ha sido agregado anteriormente.");
             return;
         }
@@ -96,7 +97,7 @@ public class ConsoleApplication {
         String telefono = sc.nextLine();
 
         Corresponsal c = new Corresponsal(dni, nombre, direccion, telefono);
-        corresponsales.put(dni, c);
+        GestorCorresponsal.agregarCorresponsal(c);
         System.out.println("El corresponsal: "+c.toString()+" ha sido agregado corresctamente");
         System.out.println("===================================");
     }
@@ -107,7 +108,7 @@ public class ConsoleApplication {
         System.out.print("Escribe el DNI del corresponsal que quieras modificar: ");
         String dni = sc.nextLine();
 
-        if(!corresponsales.containsKey(dni)){
+        if(!GestorCorresponsal.corresponsales.containsKey(dni)){
             System.out.println("El usuario con DNI "+dni+" no existe.");
             return;
         }
@@ -120,13 +121,13 @@ public class ConsoleApplication {
         String telefono = sc.nextLine();
 
         try{
-            corresponsales.get(dni).setNombre(nombre);
-            corresponsales.get(dni).setDireccion(direccion);
-            corresponsales.get(dni).setTelefono(telefono);
+            GestorCorresponsal.corresponsales.get(dni).setNombre(nombre);
+            GestorCorresponsal.corresponsales.get(dni).setDireccion(direccion);
+            GestorCorresponsal.corresponsales.get(dni).setTelefono(telefono);
             System.out.println("El usuario ha sido modificado exsitosamente: ");
-            System.out.println(corresponsales.get(dni).toString()+"\n" +
-                    "Direccion: "+corresponsales.get(dni).getDireccion()+"\n" +
-                    "Telefono: "+corresponsales.get(dni).getTelefono());
+            System.out.println(GestorCorresponsal.corresponsales.get(dni).toString()+"\n" +
+                    "Direccion: "+GestorCorresponsal.corresponsales.get(dni).getDireccion()+"\n" +
+                    "Telefono: "+GestorCorresponsal.corresponsales.get(dni).getTelefono());
         } catch (RuntimeException e) {
             throw new RuntimeException(e);
         }
@@ -134,10 +135,10 @@ public class ConsoleApplication {
     }
 
     public static void listarCorresponsales(){
-        for(String dni : corresponsales.keySet()){
-            System.out.println(corresponsales.get(dni).toString());
-            System.out.println("Direccion: "+corresponsales.get(dni).getDireccion()+"\n" +
-                    "Telefono: "+corresponsales.get(dni).getTelefono());
+        for(String dni : GestorCorresponsal.corresponsales.keySet()){
+            System.out.println(GestorCorresponsal.corresponsales.get(dni).toString());
+            System.out.println("Direccion: "+GestorCorresponsal.corresponsales.get(dni).getDireccion()+"\n" +
+                    "Telefono: "+GestorCorresponsal.corresponsales.get(dni).getTelefono());
         }
     }
 
@@ -209,7 +210,7 @@ public class ConsoleApplication {
         System.out.print("Escribe el codigo del producto que quieras modificar: ");
         String codigo = sc.nextLine();
 
-        if(!corresponsales.containsKey(codigo)){
+        if(!GestorCorresponsal.corresponsales.containsKey(codigo)){
             System.out.println("El usuario con DNI "+codigo+" no existe.");
             return;
         }
